@@ -8,6 +8,7 @@ asar: true
 compression: 'maximum'
 
 files:
+  - '!app/assets/css/src'
   - '!{dist,.gitignore,.vscode,docs,dev-app-update.yml,.nvmrc,eslint.config.mjs}'
 
 extraResources:
