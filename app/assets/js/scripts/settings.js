@@ -1136,9 +1136,9 @@ settingsMinRAMRange.onchange = (e) => {
 
     // Change range bar color based on the selected value.
     if(sMinV >= max/2){
-        bar.style.background = '#e86060'
+        bar.style.background = 'var(--destructive)'
     } else if(sMinV >= max/4) {
-        bar.style.background = '#e8e18b'
+        bar.style.background = 'var(--warning)'
     } else {
         bar.style.background = null
     }
@@ -1168,9 +1168,9 @@ settingsMaxRAMRange.onchange = (e) => {
 
     // Change range bar color based on the selected value.
     if(sMaxV >= max/2){
-        bar.style.background = '#e86060'
+        bar.style.background = 'var(--destructive)'
     } else if(sMaxV >= max/4) {
-        bar.style.background = '#e8e18b'
+        bar.style.background = 'var(--warning)'
     } else {
         bar.style.background = null
     }
@@ -1231,7 +1231,7 @@ function bindRangeSlider(){
             document.onmousemove = (e) => {
 
                 // Distance from the beginning of the bar in pixels.
-                const diff = e.pageX - v.offsetLeft - track.offsetWidth/2
+                const diff = e.clientX - v.getBoundingClientRect().left - track.offsetWidth/2
                 
                 // Don't move the track off the bar.
                 if(diff >= 0 && diff <= v.offsetWidth-track.offsetWidth/2){
@@ -1398,8 +1398,8 @@ function populateVersionInformation(version, valueElement, titleElement, checkEl
     valueElement.innerHTML = version
     if(isPrerelease(version)){
         titleElement.innerHTML = Lang.queryJS('settings.about.preReleaseTitle')
-        titleElement.style.color = '#ff886d'
-        checkElement.style.background = '#ff886d'
+        titleElement.style.color = 'var(--warning)'
+        checkElement.style.background = 'var(--warning)'
     } else {
         titleElement.innerHTML = Lang.queryJS('settings.about.stableReleaseTitle')
         titleElement.style.color = null
