@@ -1,0 +1,470 @@
+/*******************************************************************************
+ * Settings view (settings.ejs) and the HTML settings.js generates.
+ ******************************************************************************/
+
+@layer components {
+    #settingsContainer {
+        @apply absolute inset-0 flex;
+        background: color-mix(in oklab, var(--background) 86%, transparent);
+        backdrop-filter: blur(10px);
+    }
+
+    /* ---- Sidebar navigation ------------------------------------------- */
+    #settingsContainerLeft {
+        @apply w-56 shrink-0 border-r;
+        background: color-mix(in oklab, var(--sidebar) 80%, transparent);
+        border-color: var(--sidebar-border);
+    }
+    #settingsNavContainer {
+        @apply flex h-full flex-col p-3;
+    }
+    #settingsNavHeader {
+        @apply px-3 pt-1 pb-3;
+    }
+    #settingsNavHeaderText {
+        @apply text-base font-semibold tracking-tight;
+    }
+    #settingsNavItemsContainer {
+        @apply min-h-0 flex-1;
+    }
+    #settingsNavItemsContent {
+        @apply flex h-full flex-col gap-0.5;
+    }
+    .settingsNavItem {
+        @apply relative h-9 rounded-md px-3 text-left text-sm font-medium text-muted-foreground transition-colors outline-none hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-ring/50;
+    }
+    .settingsNavItem[selected] {
+        @apply bg-sidebar-accent text-sidebar-accent-foreground;
+    }
+    .settingsNavItem[selected]::before {
+        content: '';
+        @apply absolute top-2 bottom-2 left-0 w-0.5 rounded-full bg-primary;
+    }
+    .settingsNavSpacer {
+        @apply my-1.5 h-px bg-border;
+    }
+    #settingsNavContentBottom {
+        @apply mt-auto flex flex-col gap-3;
+    }
+    .settingsNavDivider {
+        @apply h-px bg-border;
+    }
+    #settingsNavDone {
+        @apply w-full;
+    }
+
+    /* ---- Tabs --------------------------------------------------------- */
+    #settingsContainerRight {
+        @apply relative min-w-0 flex-1;
+    }
+    .settingsTab {
+        @apply absolute inset-0 flex flex-col gap-4 overflow-y-auto px-6 py-5;
+    }
+    .settingsTabHeader {
+        @apply flex flex-col gap-0.5;
+    }
+    .settingsTabHeaderText {
+        @apply text-xl font-semibold tracking-tight;
+    }
+    .settingsTabHeaderDesc {
+        @apply text-sm text-muted-foreground;
+    }
+
+    /* Card surfaces. */
+    .settingsAuthAccountTypeContainer,
+    .settingsFieldContainer,
+    #settingsGameResolutionContainer,
+    .settingsSelServContainer,
+    #settingsMemoryContainer,
+    .settingsFileSelContainer,
+    #settingsJVMOptsContainer,
+    #settingsAboutCurrentContainer,
+    .settingsChangelogContainer,
+    #settingsUpdateStatusContainer,
+    #settingsModsContainer > div {
+        @apply rounded-xl border bg-card p-4 text-card-foreground shadow-xs;
+    }
+    #settingsModsContainer {
+        @apply flex flex-col gap-4;
+    }
+
+    .settingsFieldContainer {
+        @apply flex items-center justify-between gap-6;
+    }
+    .settingsFieldLeft {
+        @apply flex min-w-0 flex-col gap-0.5;
+    }
+    .settingsFieldRight {
+        @apply shrink-0;
+    }
+    .settingsFieldTitle {
+        @apply text-sm font-medium;
+    }
+    .settingsFieldDesc {
+        @apply text-xs text-muted-foreground;
+    }
+
+    #settingsMemoryTitle,
+    .settingsFileSelTitle,
+    #settingsJVMOptsTitle,
+    #settingsDataDirTitle,
+    .settingsModsHeader {
+        @apply mb-3 text-sm font-semibold;
+    }
+    #settingsDataDirTitle { @apply mb-0; }
+    .settingsFileSelContent { @apply flex flex-col gap-3; }
+    .settingsFileSelDesc,
+    #settingsJVMOptsDesc,
+    #settingsMemoryDesc,
+    #settingsShaderpackDesc {
+        @apply mt-3 text-xs leading-relaxed text-muted-foreground;
+    }
+    #settingsMemoryDesc { @apply mt-1; }
+    .settingsFileSelDesc a,
+    #settingsJVMOptsDesc a {
+        @apply text-primary underline-offset-4 hover:underline;
+    }
+
+    /* Inputs (shadcn input). */
+    #settingsContainer input[type='text'],
+    #settingsContainer input[type='number'] {
+        @apply h-9 min-w-0 rounded-md border border-input bg-transparent px-3 text-sm shadow-xs transition-[color,box-shadow] outline-none select-text placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/40;
+    }
+    #settingsContainer input[error] {
+        @apply border-destructive focus-visible:ring-destructive/30;
+    }
+    #settingsContainer input[type='number']::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+    }
+    #settingsContainer input:disabled {
+        @apply bg-muted/50 text-muted-foreground;
+    }
+    #settingsGameResolutionContent {
+        @apply flex items-center gap-3;
+    }
+    #settingsGameResolutionContainer {
+        @apply flex items-center justify-between;
+    }
+    #settingsGameResolutionContent input { @apply w-24; }
+    #settingsGameResolutionCross { @apply text-xs text-muted-foreground; }
+
+    .settingsFileSelActions,
+    #settingsJVMOptsContent {
+        @apply flex items-center gap-2;
+    }
+    .settingsFileSelActions .settingsFileSelVal,
+    #settingsJVMOptsVal { @apply flex-1; }
+    #settingsJavaExecDetails {
+        @apply text-sm text-muted-foreground;
+    }
+    .settingsFileSelIcon {
+        @apply flex size-9 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground;
+    }
+    .settingsFileSelSVG { @apply size-4; }
+
+    /* ---- Toggle switch (also used by generated mod rows) ----------------- */
+    .toggleSwitch {
+        @apply relative inline-flex h-5 w-9 shrink-0;
+    }
+    .toggleSwitch > input {
+        @apply absolute size-0 opacity-0;
+    }
+    .toggleSwitchSlider {
+        @apply absolute inset-0 cursor-pointer rounded-full bg-input transition-colors;
+    }
+    .toggleSwitchSlider::before {
+        content: '';
+        @apply absolute top-0.5 left-0.5 size-4 rounded-full bg-white shadow-sm transition-transform;
+    }
+    .toggleSwitch > input:checked + .toggleSwitchSlider {
+        @apply bg-primary;
+    }
+    .toggleSwitch > input:checked + .toggleSwitchSlider::before {
+        @apply translate-x-4;
+    }
+    .toggleSwitch > input:focus-visible + .toggleSwitchSlider {
+        @apply ring-[3px] ring-ring/40;
+    }
+    .toggleSwitch[reqmod] {
+        @apply pointer-events-none opacity-50;
+    }
+
+    /* ---- RAM slider -------------------------------------------------------- */
+    #settingsMemoryContent {
+        @apply flex gap-6;
+    }
+    #settingsMemoryContentLeft {
+        @apply flex min-w-0 flex-1 flex-col gap-3;
+    }
+    #settingsMemoryContentRight {
+        @apply w-36 shrink-0 border-l pl-5;
+    }
+    .settingsMemoryContentItem {
+        @apply flex flex-col gap-1.5;
+    }
+    .settingsMemoryHeader {
+        @apply text-xs font-medium text-muted-foreground uppercase;
+    }
+    .settingsMemoryActionContainer {
+        @apply flex items-center gap-4;
+    }
+    .settingsMemoryLabel {
+        @apply w-10 text-right text-sm font-semibold tabular-nums;
+    }
+    #settingsMemoryStatus {
+        @apply flex flex-col gap-3;
+    }
+    .settingsMemoryStatusContainer {
+        @apply flex flex-col;
+    }
+    .settingsMemoryStatusTitle {
+        @apply text-xs text-muted-foreground uppercase;
+    }
+    .settingsMemoryStatusValue {
+        @apply text-lg font-semibold tabular-nums;
+    }
+
+    .rangeSlider {
+        @apply relative h-5 flex-1 cursor-pointer;
+        margin-right: 1rem;
+    }
+    .rangeSlider::before {
+        content: '';
+        @apply absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full;
+        background: color-mix(in oklab, var(--primary) 20%, transparent);
+        width: calc(100% + 1rem);
+    }
+    .rangeSliderBar {
+        @apply absolute top-1/2 left-0 h-1.5 -translate-y-1/2 rounded-full bg-primary;
+    }
+    .rangeSliderTrack {
+        @apply absolute top-1/2 size-4 -translate-y-1/2 cursor-grab rounded-full border-2 border-primary bg-white shadow-sm transition-shadow active:cursor-grabbing;
+    }
+    .rangeSliderTrack:hover {
+        box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 25%, transparent);
+    }
+
+    /* ---- Select (shadcn select look) -------------------------------------- */
+    .settingsSelectContainer {
+        @apply relative min-w-0 flex-1;
+    }
+    .settingsSelectSelected {
+        @apply flex h-9 cursor-pointer items-center rounded-md border border-input px-3 pr-8 text-sm shadow-xs transition-colors hover:bg-muted;
+    }
+    .settingsSelectSelected::after {
+        content: '';
+        @apply absolute top-1/2 right-3 size-4 -translate-y-1/2 bg-muted-foreground transition-transform;
+        -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>") center / contain no-repeat;
+    }
+    .settingsSelectSelected.select-arrow-active::after {
+        @apply -translate-y-1/2 rotate-180;
+    }
+    .settingsSelectOptions {
+        @apply absolute top-full left-0 z-30 mt-1 max-h-48 w-full overflow-y-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md;
+    }
+    .settingsSelectOptions > div {
+        @apply cursor-pointer rounded-sm px-2 py-1.5 text-sm hover:bg-accent hover:text-accent-foreground;
+    }
+    .settingsSelectOptions > div[selected] {
+        @apply font-medium text-primary;
+    }
+
+    /* ---- Accounts --------------------------------------------------------- */
+    .settingsAuthAccountTypeHeader {
+        @apply flex items-center justify-between;
+    }
+    .settingsAuthAccountTypeHeaderLeft {
+        @apply flex items-center gap-2 text-sm font-semibold;
+    }
+    .settingsCurrentAccounts {
+        @apply mt-3 flex flex-col gap-3;
+    }
+    .settingsAuthAccount {
+        @apply flex gap-4 rounded-lg border bg-background/60 p-3;
+    }
+    .settingsAuthAccountLeft {
+        @apply shrink-0;
+    }
+    .settingsAuthAccountImage {
+        @apply size-14 rounded-md bg-muted object-cover object-top;
+    }
+    .settingsAuthAccountRight {
+        @apply flex min-w-0 flex-1 flex-col justify-between gap-3;
+    }
+    .settingsAuthAccountDetails {
+        @apply flex flex-wrap gap-x-8 gap-y-1;
+    }
+    .settingsAuthAccountDetailPane {
+        @apply flex flex-col;
+    }
+    .settingsAuthAccountDetailTitle {
+        @apply text-xs text-muted-foreground uppercase;
+    }
+    .settingsAuthAccountDetailValue {
+        @apply text-sm font-medium select-text;
+    }
+    .settingsAuthAccountActions {
+        @apply flex items-center gap-2;
+    }
+    .settingsAuthAccountSelect,
+    .settingsAuthAccountLogOut {
+        @apply h-8 rounded-md border px-3 text-xs font-medium transition-colors;
+    }
+    .settingsAuthAccountSelect {
+        @apply bg-secondary text-secondary-foreground hover:bg-muted;
+    }
+    .settingsAuthAccountSelect[selected] {
+        @apply border-transparent bg-primary text-primary-foreground;
+        cursor: default;
+    }
+    .settingsAuthAccountWrapper {
+        @apply ml-auto;
+    }
+    .settingsAuthAccountLogOut {
+        @apply border-transparent text-destructive hover:bg-destructive/10;
+    }
+
+    /* ---- Server header (mods + java tabs) ---------------------------------- */
+    .settingsSelServContainer {
+        @apply flex items-center justify-between gap-4;
+    }
+    .settingsSelServContent {
+        @apply min-w-0 flex-1;
+    }
+    .settingsSwitchServerContainer {
+        @apply shrink-0;
+    }
+
+    /* ---- Mods -------------------------------------------------------------- */
+    .settingsBaseMod {
+        @apply rounded-lg border bg-background/60;
+    }
+    .settingsSubMod {
+        @apply border-0 bg-transparent;
+    }
+    .settingsModContent {
+        @apply flex items-center justify-between gap-3 px-3 py-2;
+    }
+    .settingsModMainWrapper {
+        @apply flex min-w-0 flex-1 items-center gap-3;
+    }
+    .settingsModStatus {
+        @apply size-2 shrink-0 rounded-full bg-muted-foreground/50;
+    }
+    .settingsBaseMod[enabled] > .settingsModContent .settingsModStatus {
+        @apply bg-success;
+    }
+    .settingsModDetails {
+        @apply flex min-w-0 flex-1 items-baseline gap-2;
+    }
+    .settingsModName {
+        @apply truncate text-sm font-medium;
+    }
+    .settingsModVersion {
+        @apply text-xs text-muted-foreground;
+    }
+    .settingsSubModContainer {
+        @apply mb-2 ml-5 flex flex-col gap-0.5 border-l pl-2;
+    }
+    .settingsDropinRemoveWrapper {
+        @apply ml-auto;
+    }
+    .settingsDropinRemoveButton {
+        @apply h-7 rounded-md px-2.5 text-xs font-medium text-destructive transition-colors hover:bg-destructive/10;
+    }
+    #settingsDropinFileSystemButton {
+        @apply mb-3 flex w-full flex-col items-center gap-0.5 rounded-lg border-2 border-dashed px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground;
+    }
+    #settingsDropinFileSystemButton[drag],
+    #settingsShaderpackButton[drag] {
+        @apply border-primary bg-primary/10 text-foreground;
+    }
+    #settingsDropinRefreshNote {
+        @apply text-xs font-normal;
+    }
+    #settingsDropinModsContent,
+    #settingsReqModsContent,
+    #settingsOptModsContent {
+        @apply flex flex-col gap-2;
+    }
+    #settingsShaderpackWrapper {
+        @apply mt-3 flex items-center gap-2;
+    }
+    #settingsShaderpackDesc { @apply mt-0; }
+
+    /* ---- About / update ---------------------------------------------------- */
+    #settingsAboutCurrentContent,
+    #settingsUpdateStatusContent {
+        @apply flex flex-col gap-4;
+    }
+    #settingsAboutCurrentHeadline {
+        @apply flex items-center gap-3;
+    }
+    #settingsAboutLogo {
+        @apply size-12 rounded-full;
+    }
+    #settingsAboutTitle,
+    #settingsUpdateTitle {
+        @apply text-lg font-semibold tracking-tight;
+    }
+    #settingsAboutCurrentVersion,
+    #settingsUpdateVersion {
+        @apply flex items-center gap-3;
+    }
+    #settingsAboutCurrentVersionCheck,
+    #settingsUpdateVersionCheck {
+        @apply flex size-7 items-center justify-center rounded-full bg-success text-sm font-bold text-white;
+    }
+    #settingsAboutCurrentVersionDetails,
+    #settingsUpdateVersionDetails {
+        @apply flex flex-col leading-tight;
+    }
+    #settingsAboutCurrentVersionTitle,
+    #settingsUpdateVersionTitle {
+        @apply text-sm font-medium;
+    }
+    #settingsAboutCurrentVersionLine,
+    #settingsUpdateVersionLine {
+        @apply text-xs text-muted-foreground;
+    }
+    #settingsAboutButtons,
+    #settingsUpdateActionContainer {
+        @apply mt-4 flex flex-wrap gap-2;
+    }
+    #settingsUpdateActionContainer { @apply mt-0; }
+    .settingsChangelogContent {
+        @apply flex flex-col gap-3;
+    }
+    .settingsChangelogHeadline {
+        @apply flex flex-col;
+    }
+    .settingsChangelogLabel {
+        @apply text-xs text-muted-foreground uppercase;
+    }
+    .settingsChangelogTitle {
+        @apply text-base font-semibold;
+    }
+    .settingsChangelogText {
+        @apply text-sm leading-relaxed text-muted-foreground select-text;
+    }
+    .settingsChangelogText p,
+    .settingsChangelogText ul { @apply my-1.5; }
+    .settingsChangelogText ul { @apply list-disc pl-5; }
+    .settingsChangelogText a {
+        @apply text-primary underline-offset-4 hover:underline;
+    }
+    .settingsChangelogText code,
+    .settingsChangelogText tt {
+        @apply rounded bg-muted px-1 py-0.5 font-mono text-xs;
+    }
+    .settingsChangelogText blockquote {
+        @apply my-2 border-l-2 pl-3 italic;
+    }
+    .settingsChangelogText .highlight pre {
+        @apply overflow-x-auto rounded-md p-3;
+        background: #0d1117;
+    }
+    .settingsChangelogActions {
+        @apply mt-3 flex;
+    }
+}

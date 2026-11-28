@@ -1,0 +1,111 @@
+/*******************************************************************************
+ * Overlay (overlay.ejs): shadcn Dialog look for server/account pickers and
+ * generic messages. The scrim lives on ::before because uibinder.js sets an
+ * inline `background: none` on #overlayContainer.
+ ******************************************************************************/
+
+@layer components {
+    #overlayContainer {
+        @apply fixed inset-x-0 bottom-0 z-500 flex items-center justify-center p-4;
+        top: var(--frame-height);
+    }
+    #overlayContainer::before {
+        content: '';
+        @apply absolute inset-0 bg-black/60 backdrop-blur-[2px];
+    }
+
+    #serverSelectContent,
+    #accountSelectContent,
+    #overlayContent {
+        @apply relative z-1 flex w-[30rem] max-w-full flex-col gap-4 rounded-xl border bg-popover p-6 text-popover-foreground shadow-2xl select-text;
+        max-height: 100%;
+    }
+
+    #serverSelectHeader,
+    #accountSelectHeader,
+    #overlayTitle {
+        @apply text-lg leading-tight font-semibold tracking-tight;
+    }
+    #overlayDesc {
+        @apply -mt-2 text-sm leading-relaxed text-muted-foreground;
+    }
+
+    #serverSelectList,
+    #accountSelectList {
+        @apply -mx-1 min-h-0 flex-1 overflow-hidden;
+    }
+    #serverSelectListScrollable,
+    #accountSelectListScrollable {
+        @apply flex max-h-full flex-col gap-2 overflow-y-auto px-1 py-1;
+        max-height: 17rem;
+    }
+
+    #serverSelectActions,
+    #accountSelectActions,
+    #overlayActionContainer {
+        @apply mt-1 flex flex-row-reverse justify-start gap-2;
+    }
+    #serverSelectCancelWrapper,
+    #accountSelectCancelWrapper,
+    #overlayDismissWrapper {
+        @apply flex;
+    }
+
+    /* Selectable list items. */
+    .serverListing,
+    .accountListing {
+        @apply flex w-full items-center gap-3 rounded-lg border bg-card p-3 text-left transition-colors outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/40;
+    }
+    .serverListing[selected],
+    .accountListing[selected] {
+        @apply border-primary bg-primary/10;
+        box-shadow: 0 0 0 1px var(--primary);
+    }
+    .accountListing img {
+        @apply size-10 rounded-md bg-muted;
+    }
+    .accountListingName {
+        @apply text-sm font-medium;
+    }
+
+    /* Server listings (overlay + settings header). */
+    .settingsSelServContent {
+        @apply flex items-center gap-3;
+    }
+    .serverListingImg {
+        @apply size-12 shrink-0 rounded-md bg-muted object-cover;
+    }
+    .serverListingDetails {
+        @apply flex min-w-0 flex-1 flex-col gap-0.5;
+    }
+    .serverListingName {
+        @apply truncate text-sm font-semibold;
+    }
+    .serverListingDescription {
+        @apply truncate text-xs text-muted-foreground;
+    }
+    .serverListingInfo {
+        @apply mt-1 flex items-center gap-1.5;
+    }
+    .serverListingVersion,
+    .serverListingRevision {
+        @apply rounded-md border px-1.5 py-0.5 text-[0.7rem] leading-none font-medium;
+    }
+    .serverListingRevision {
+        @apply border-transparent bg-secondary text-secondary-foreground;
+    }
+    .serverListingStarWrapper {
+        @apply relative flex items-center;
+    }
+    .serverListingStarWrapper svg {
+        @apply size-4;
+    }
+    .serverListingStarWrapper .cls-1 { fill: var(--primary) !important; }
+    .serverListingStarWrapper .cls-2 { stroke: var(--primary) !important; stroke-width: 3px; }
+    .serverListingStarTooltip {
+        @apply pointer-events-none invisible absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 rounded-md border bg-popover px-2 py-1 text-xs font-medium whitespace-nowrap text-popover-foreground opacity-0 shadow-md transition-opacity;
+    }
+    .serverListingStarWrapper:hover .serverListingStarTooltip {
+        @apply visible opacity-100;
+    }
+}

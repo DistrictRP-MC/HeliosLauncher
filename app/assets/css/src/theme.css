@@ -1,0 +1,161 @@
+/* Fonts (bundled, no CDN). Geist variable, latin + latin-ext. */
+@font-face {
+    font-family: 'Geist';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url('../fonts/geist-latin-ext-wght-normal.woff2') format('woff2-variations');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: 'Geist';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url('../fonts/geist-latin-wght-normal.woff2') format('woff2-variations');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+ * shadcn tokens. Primary is the DistrictRP logo orange (#E69026).
+ * Light values live in :root, dark values follow the OS preference.
+ */
+:root {
+    color-scheme: light dark;
+    --radius: 0.6rem;
+
+    --background: oklch(0.985 0.003 75);
+    --foreground: oklch(0.2 0.02 60);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.2 0.02 60);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.2 0.02 60);
+    --primary: oklch(0.727 0.151 65.3);
+    --primary-foreground: oklch(0.2 0.03 60);
+    --secondary: oklch(0.96 0.008 75);
+    --secondary-foreground: oklch(0.25 0.02 60);
+    --muted: oklch(0.96 0.008 75);
+    --muted-foreground: oklch(0.5 0.02 60);
+    --accent: oklch(0.95 0.025 75);
+    --accent-foreground: oklch(0.25 0.03 60);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.91 0.01 75);
+    --input: oklch(0.89 0.012 75);
+    --ring: oklch(0.727 0.151 65.3);
+    --success: oklch(0.62 0.17 145);
+    --warning: oklch(0.75 0.16 85);
+
+    --sidebar: oklch(0.97 0.006 75);
+    --sidebar-foreground: oklch(0.2 0.02 60);
+    --sidebar-primary: oklch(0.727 0.151 65.3);
+    --sidebar-primary-foreground: oklch(0.2 0.03 60);
+    --sidebar-accent: oklch(0.94 0.02 75);
+    --sidebar-accent-foreground: oklch(0.25 0.03 60);
+    --sidebar-border: oklch(0.91 0.01 75);
+    --sidebar-ring: oklch(0.727 0.151 65.3);
+
+    /* Colour of the scrim drawn over the landing background image. */
+    --scrim: oklch(0.985 0.003 75);
+    --frame-height: 28px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: oklch(0.16 0.008 60);
+        --foreground: oklch(0.97 0.005 75);
+        --card: oklch(0.21 0.01 60);
+        --card-foreground: oklch(0.97 0.005 75);
+        --popover: oklch(0.21 0.01 60);
+        --popover-foreground: oklch(0.97 0.005 75);
+        --primary: oklch(0.727 0.151 65.3);
+        --primary-foreground: oklch(0.2 0.03 60);
+        --secondary: oklch(0.27 0.012 60);
+        --secondary-foreground: oklch(0.97 0.005 75);
+        --muted: oklch(0.27 0.012 60);
+        --muted-foreground: oklch(0.72 0.015 70);
+        --accent: oklch(0.32 0.03 65);
+        --accent-foreground: oklch(0.97 0.005 75);
+        --destructive: oklch(0.704 0.191 22.216);
+        --border: oklch(1 0 0 / 11%);
+        --input: oklch(1 0 0 / 16%);
+        --ring: oklch(0.727 0.151 65.3);
+        --success: oklch(0.72 0.17 145);
+        --warning: oklch(0.82 0.16 85);
+
+        --sidebar: oklch(0.19 0.01 60);
+        --sidebar-foreground: oklch(0.97 0.005 75);
+        --sidebar-accent: oklch(0.29 0.025 65);
+        --sidebar-accent-foreground: oklch(0.97 0.005 75);
+        --sidebar-border: oklch(1 0 0 / 11%);
+
+        --scrim: oklch(0.14 0.008 60);
+
+        /* basecoat only defines these under `.dark`. */
+        --chevron-down-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.72 0.015 70)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+        --check-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.72 0.015 70)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>');
+    }
+}
+
+@theme inline {
+    --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-scrim: var(--scrim);
+}
+
+@layer base {
+    html, body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+    }
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--background);
+        background-size: cover;
+        background-position: center;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; }
+    a { cursor: pointer; }
+    ::selection { background: color-mix(in oklab, var(--primary) 40%, transparent); }
+
+    /* Thin themed scrollbars everywhere. */
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: color-mix(in oklab, var(--foreground) 25%, transparent) transparent;
+    }
+}
+
+/* Main view container (everything below the frame bar). */
+#main {
+    position: absolute;
+    top: var(--frame-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    background: linear-gradient(
+        to top,
+        color-mix(in oklab, var(--scrim) 90%, transparent) 0%,
+        color-mix(in oklab, var(--scrim) 50%, transparent) 40%,
+        color-mix(in oklab, var(--scrim) 14%, transparent) 100%
+    );
+    --landing-news-overlay: color-mix(in oklab, var(--scrim) 60%, transparent);
+}
+#main[overlay] {
+    filter: blur(3px);
+}
+
+/* Shared "seal" ring spinner. */
+@keyframes spin-ring {
+    to { transform: rotate(360deg); }
+}
+.ring-spinner {
+    border-radius: 9999px;
+    border: 3px solid color-mix(in oklab, var(--primary) 22%, transparent);
+    border-top-color: var(--primary);
+    animation: spin-ring 0.9s linear infinite;
+}

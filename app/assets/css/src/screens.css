@@ -1,0 +1,79 @@
+/*******************************************************************************
+ * Welcome, sign-in options and waiting views
+ ******************************************************************************/
+
+@layer components {
+    /* Every top level view fills #main; jQuery toggles their display. */
+    #welcomeContainer,
+    #loginOptionsContainer,
+    #waitingContainer {
+        @apply absolute inset-0 flex items-center justify-center p-6;
+    }
+
+    #welcomeContent,
+    #loginOptionsContent,
+    #waitingContent {
+        @apply items-center text-center shadow-xl;
+        background: color-mix(in oklab, var(--card) 88%, transparent);
+        backdrop-filter: blur(18px);
+        border-radius: calc(var(--radius) + 6px);
+    }
+
+    /* Welcome */
+    #welcomeContent {
+        @apply flex w-[26rem] flex-col gap-3 px-8 py-8;
+    }
+    #welcomeImageSeal {
+        @apply mb-1 size-20 rounded-full;
+    }
+    #welcomeHeader {
+        @apply text-2xl font-semibold tracking-tight text-card-foreground;
+    }
+    #welcomeDescription {
+        @apply text-sm leading-relaxed text-muted-foreground;
+    }
+    #welcomeDescCTA {
+        @apply text-sm font-medium text-card-foreground;
+    }
+    #welcomeButton {
+        @apply mt-3 w-full;
+    }
+    #welcomeButtonContent {
+        @apply inline-flex items-center justify-center gap-2;
+    }
+
+    /* Sign-in options */
+    #loginOptionsContent {
+        @apply flex w-[24rem] flex-col px-8 py-8;
+    }
+    .loginOptionsMainContent {
+        @apply flex w-full flex-col items-center gap-5;
+    }
+    #loginOptionsSeal {
+        @apply size-16 rounded-full;
+    }
+    .loginOptionsMainContent h2 {
+        @apply text-xl font-semibold tracking-tight text-card-foreground;
+    }
+    .loginOptionActions,
+    .loginOptionButtonContainer {
+        @apply w-full;
+    }
+    #loginOptionMicrosoft {
+        @apply w-full;
+    }
+    #loginOptionCancelContainer {
+        @apply -mt-2;
+    }
+
+    /* Waiting */
+    #waitingContent {
+        @apply flex w-[22rem] flex-col gap-4 px-8 py-8;
+    }
+    .waitingSpinner {
+        @apply size-10;
+    }
+    #waitingTextContainer h2 {
+        @apply text-base font-medium text-muted-foreground;
+    }
+}

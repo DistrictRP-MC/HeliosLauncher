@@ -1,0 +1,111 @@
+/*******************************************************************************
+ * Frame bar (frame.ejs) and loading screen (app.ejs)
+ ******************************************************************************/
+
+@layer components {
+    #frameBar {
+        @apply fixed inset-x-0 top-0 z-100 flex flex-col select-none;
+        height: var(--frame-height);
+        background: color-mix(in oklab, var(--background) 90%, transparent);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(14px);
+    }
+
+    /* Non-draggable padders keep the frameless window resizable. */
+    #frameResizableTop {
+        @apply h-0.5 w-full;
+        -webkit-app-region: no-drag;
+    }
+    #frameMain {
+        @apply flex flex-1 min-h-0;
+    }
+    .frameResizableVert {
+        @apply w-0.5;
+        -webkit-app-region: no-drag;
+    }
+
+    #frameContentWin,
+    #frameContentDarwin {
+        @apply flex flex-1 items-center;
+        -webkit-app-region: drag;
+    }
+    #frameContentWin { @apply justify-between; }
+    #frameContentDarwin { @apply justify-start; }
+
+    #frameTitleDock {
+        @apply flex items-center gap-2 pl-3;
+    }
+    #frameTitleIcon {
+        @apply size-4 rounded-full;
+    }
+    #frameTitleText {
+        @apply text-xs font-medium tracking-wide text-muted-foreground;
+    }
+
+    #frameButtonDockWin {
+        @apply flex h-full items-stretch;
+        -webkit-app-region: no-drag;
+    }
+    .frameButton {
+        @apply flex h-full w-11 items-center justify-center text-muted-foreground transition-colors outline-none;
+        background: none;
+        border: none;
+    }
+    .frameButton:hover,
+    .frameButton:focus-visible {
+        @apply bg-muted text-foreground;
+    }
+    .frameButton:active {
+        background: color-mix(in oklab, var(--muted) 70%, var(--foreground) 10%);
+    }
+    #frameButton_close:hover,
+    #frameButton_close:focus-visible {
+        @apply bg-destructive text-white;
+    }
+    #frameButton_close:active {
+        background: color-mix(in oklab, var(--destructive) 85%, black);
+    }
+
+    /* macOS traffic lights. */
+    #frameButtonDockDarwin {
+        @apply flex items-center gap-2 pl-3;
+        -webkit-app-region: no-drag;
+    }
+    .frameButtonDarwin {
+        @apply size-3 rounded-full border-0 outline-none;
+    }
+    #frameButtonDarwin_close { background-color: #ff5f57; }
+    #frameButtonDarwin_minimize { background-color: #febc2e; }
+    #frameButtonDarwin_restoredown { background-color: #28c840; }
+    .frameButtonDarwin:hover,
+    .frameButtonDarwin:focus-visible { filter: brightness(1.15); }
+}
+
+/* Loading screen: seal logo inside a spinning ring. */
+@layer components {
+    #loadingContainer {
+        @apply absolute inset-x-0 bottom-0 flex items-center justify-center bg-background;
+        top: var(--frame-height);
+        z-index: 400;
+    }
+    #loadingContent {
+        @apply relative flex flex-col items-center justify-center;
+    }
+    #loadSpinnerContainer {
+        @apply relative flex items-center justify-center;
+        width: 200px;
+        height: 200px;
+    }
+    #loadCenterImage {
+        @apply absolute h-auto;
+        width: 140px;
+    }
+    #loadSpinnerImage {
+        @apply absolute inset-0 rounded-full;
+        border: 3px solid color-mix(in oklab, var(--primary) 18%, transparent);
+        border-top-color: var(--primary);
+    }
+    #loadSpinnerImage.rotating {
+        animation: spin-ring 1s linear infinite;
+    }
+}
