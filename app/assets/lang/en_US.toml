@@ -213,7 +213,7 @@ checking = "Checking for News"
 [js.landing.discord]
 loading = "Loading game.."
 joining = "Joining DistrictRP!"
-joined = "Exploring the Realm!"
+joined = "Playing on DistrictRP!"
 
 [js.overlay]
 dismiss = "Dismiss"
