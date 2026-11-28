@@ -1,24 +1,14 @@
 <div id="welcomeContainer" style="display: none;">
-    <!--<div class="cloudDiv">
-        <div class="cloudTop"></div>
-        <div class="cloudBottom"></div>
-    </div>-->
-    <div id="welcomeContent">
+    <div id="welcomeContent" class="card">
         <img id="welcomeImageSeal" src="assets/images/SealCircle.png"/>
         <span id="welcomeHeader"><%- lang('welcome.welcomeHeader') %></span>
         <span id="welcomeDescription"><%- lang('welcome.welcomeDescription') %></span>
-        <br>
         <span id="welcomeDescCTA"><%- lang('welcome.welcomeDescCTA') %></span>
-        <button id="welcomeButton">
-            <div id="welcomeButtonContent">
+        <button id="welcomeButton" class="btn" data-size="lg">
+            <span id="welcomeButtonContent">
                 <%- lang('welcome.continueButton') %>
-                <svg id="welcomeSVG" viewBox="0 0 24.87 13.97">
-                    <defs>
-                        <style>.arrowLine{fill:none;stroke:#FFF;stroke-width:2px;transition: 0.25s ease;}</style>
-                    </defs>
-                    <polyline class="arrowLine" points="0.71 13.26 12.56 1.41 24.16 13.02"/>
-                </svg>
-            </div>
+                <svg id="welcomeSVG" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="inline-end"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
         </button>
     </div>
     <script src="./assets/js/scripts/welcome.js"></script>
