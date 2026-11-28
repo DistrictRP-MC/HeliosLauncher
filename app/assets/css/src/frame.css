@@ -6,7 +6,7 @@
     #frameBar {
         @apply fixed inset-x-0 top-0 z-100 flex flex-col select-none;
         height: var(--frame-height);
-        background: color-mix(in oklab, var(--background) 78%, transparent);
+        background: color-mix(in oklab, var(--background) 90%, transparent);
         border-bottom: 1px solid var(--border);
         backdrop-filter: blur(14px);
     }

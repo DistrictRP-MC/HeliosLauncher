@@ -139,9 +139,9 @@
     z-index: 10;
     background: linear-gradient(
         to top,
-        color-mix(in oklab, var(--scrim) 94%, transparent) 0%,
-        color-mix(in oklab, var(--scrim) 72%, transparent) 45%,
-        color-mix(in oklab, var(--scrim) 40%, transparent) 100%
+        color-mix(in oklab, var(--scrim) 90%, transparent) 0%,
+        color-mix(in oklab, var(--scrim) 50%, transparent) 40%,
+        color-mix(in oklab, var(--scrim) 14%, transparent) 100%
     );
     --landing-news-overlay: color-mix(in oklab, var(--scrim) 60%, transparent);
 }
