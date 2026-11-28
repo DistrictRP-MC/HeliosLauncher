@@ -9,7 +9,7 @@ The repository currently ships the upstream Helios Launcher images as placeholde
 | `app/assets/images/SealCircle.ico` | Windows window/taskbar icon | ICO with 16, 32, 48, 256 px sizes |
 | `app/assets/images/LoadingSeal.png` | Loading screen logo (shown inside the CSS spinner ring) | PNG, square, transparent background |
 | `app/assets/images/minecraft.icns` | macOS dock icon while the game runs | ICNS |
-| `app/assets/images/backgrounds/0.jpg` ... `7.jpg` | Rotating launcher backgrounds | JPG, 1920x1080 |
+| `app/assets/images/backgrounds/0.webp` | Launcher background (add `1.webp`, `2.webp`… for a random pick per launch) | WebP, 1920x1080 |
 
 Also set the social links (X, Instagram, YouTube, Discord) in `app/assets/lang/_custom.toml`; they are currently `#` placeholders marked `TODO(DistrictRP)`.
 
